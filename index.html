@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android Development Industry Market Presentation</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* slate-100 */
+        }
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            overflow-x: hidden;
+        }
+        .slide {
+            width: 100%;
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2vw;
+            position: relative;
+        }
+        .slide-content {
+            background-color: white;
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            max-height: 750px;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .slide-header {
+            padding: 1.5rem 2.5rem;
+            border-bottom: 1px solid #e2e8f0; /* slate-200 */
+        }
+        .slide-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a; /* slate-900 */
+        }
+        .slide-body {
+            flex-grow: 1;
+            padding: 2rem 2.5rem;
+            overflow-y: auto;
+        }
+        .slide-footer {
+            padding: 1rem 2.5rem;
+            border-top: 1px solid #e2e8f0; /* slate-200 */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: #64748b; /* slate-500 */
+        }
+        .controls {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            display: flex;
+            gap: 1rem;
+            z-index: 50;
+        }
+        .control-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #475569; /* slate-600 */
+            transition: color 0.2s;
+        }
+        .control-btn:hover {
+            color: #0f172a; /* slate-900 */
+        }
+        .control-btn:disabled {
+            color: #cbd5e1; /* slate-300 */
+            cursor: not-allowed;
+        }
+        .roadmap-step, .future-item {
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-left: 4px solid transparent;
+            padding: 1rem;
+            border-radius: 0.25rem;
+        }
+        .roadmap-step:hover, .future-item:hover {
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .roadmap-step.active, .future-item.active {
+            background-color: #e0f2fe; /* sky-100 */
+            border-left-color: #0ea5e9; /* sky-500 */
+        }
+        .syllabus-item {
+            cursor: pointer;
+            transition: background-color 0.2s;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+        }
+        .syllabus-item:hover {
+             background-color: #f1f5f9;
+        }
+        .syllabus-item.active {
+            background-color: #dbeafe; /* blue-200 */
+            color: #1e40af; /* blue-800 */
+            font-weight: 600;
+        }
+        .roadmap-tab {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .roadmap-tab.active {
+            border-bottom-color: #0ea5e9; /* sky-500 */
+            color: #0c4a6e; /* sky-800 */
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container" id="slideContainer">
+
+        <!-- Slide 1: Title -->
+        <div id="slide-1" class="slide bg-slate-800">
+            <div class="text-center text-white">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4">The Android Development Industry</h1>
+                <p class="text-xl md:text-2xl text-slate-300">A Strategic Market Overview</p>
+                <p class="mt-8 text-slate-400">August 2025</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Core Duality -->
+        <div id="slide-2" class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">The Core Duality: A Tale of Two Androids</h2>
+                </div>
+                <div class="slide-body grid md:grid-cols-2 gap-8 items-center">
+                    <div class="p-6 border border-blue-200 bg-blue-50 rounded-xl">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-3">AOSP</h3>
+                        <p class="text-blue-700 font-semibold mb-4">Android Open Source Project</p>
+                        <p class="text-slate-600 mb-4">The foundational, open-source engine. It's free for anyone to use and modify, driving massive market adoption and hardware innovation.</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start"><span class="mr-2 mt-1">✓</span> <span>Permissive Apache 2.0 License</span></li>
+                            <li class="flex items-start"><span class="mr-2 mt-1">✓</span> <span>Highly Customizable by OEMs</span></li>
+                            <li class="flex items-start"><span class="mr-2 mt-1">✓</span> <span>Includes core OS, but no Google Apps</span></li>
+                        </ul>
+                    </div>
+                    <div class="p-6 border border-green-200 bg-green-50 rounded-xl">
+                        <h3 class="text-2xl font-bold text-green-800 mb-3">GMS</h3>
+                        <p class="text-green-700 font-semibold mb-4">Google Mobile Services</p>
+                        <p class="text-slate-600 mb-4">The proprietary, commercial fuel. It's licensed by Google and includes the essential apps and services consumers expect.</p>
+                        <ul class="space-y-2 text-sm text-slate-600">
+                            <li class="flex items-start"><span class="mr-2 mt-1">✓</span> <span>Includes Play Store, Maps, Gmail, etc.</span></li>
+                            <li class="flex items-start"><span class="mr-2 mt-1">✓</span> <span>Requires strict compatibility testing (CTS)</span></li>
+                            <li class="flex items-start"><span class="mr-2 mt-1">✓</span> <span>Ensures app consistency & platform control</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>The Strategic Engine</span>
+                    <span>Slide 2 of 10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Key Players -->
+        <div id="slide-3" class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">Ecosystem Players & Power Dynamics</h2>
+                </div>
+                <div class="slide-body flex flex-col justify-center">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="flex flex-col items-center text-center p-6 bg-slate-50 rounded-lg">
+                            <div class="text-6xl mb-4">🏛️</div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">The Architect: Google</h3>
+                            <p class="text-slate-600">Maintains AOSP, licenses GMS, and competes with its own Pixel devices. Steers the entire ecosystem's direction.</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center p-6 bg-slate-50 rounded-lg">
+                            <div class="text-6xl mb-4">📱</div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">The Shapers: OEMs</h3>
+                            <p class="text-slate-600">Companies like Samsung & Xiaomi innovate with custom software (e.g., One UI) and hardware, creating "platforms-within-a-platform."</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center p-6 bg-slate-50 rounded-lg">
+                            <div class="text-6xl mb-4">👩‍💻</div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">The Builders: Developers</h3>
+                            <p class="text-slate-600">The global workforce building millions of apps. They are the lifeblood that gives the platform its immense value and utility.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>Who Holds the Power?</span>
+                    <span>Slide 3 of 10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Market & Career Outlook -->
+        <div id="slide-4" class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">Market & Career Outlook</h2>
+                </div>
+                <div class="slide-body" style="overflow-y: auto;">
+                    <!-- Global Smartphone Market Section -->
+                    <div class="mb-16">
+                        <h3 class="text-3xl font-bold text-center text-slate-800 mb-2">Global Smartphone Market Landscape</h3>
+                        <p class="text-center text-slate-600 mb-6">The market is a fierce battleground dominated by a few key OEMs. Understanding their market share is crucial to grasping the platform's distribution dynamics.</p>
+                        <div class="p-6 bg-white rounded-lg border max-w-4xl mx-auto">
+                             <h4 class="text-center font-bold text-slate-700 mb-4">Global Smartphone Market Share (Q1 2025)</h4>
+                            <div class="relative h-80">
+                                <canvas id="marketShareChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Market Section -->
+                    <div class="mb-16">
+                        <h3 class="text-3xl font-bold text-center text-slate-800 mb-2">Mobile Developer Job Market Outlook</h3>
+                        <p class="text-center text-slate-600 mb-6">The demand for skilled mobile developers in India is robust, with the tech sector forecasting ~20% job growth in 2025. The market is diversifying beyond native platforms.</p>
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div class="relative h-72">
+                                <canvas id="jobMarketChart"></canvas>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-700 mb-3">Key Job Market Insights:</h4>
+                                <ul class="space-y-3 text-slate-600">
+                                    <li><strong class="text-slate-700">Strong Growth:</strong> Buoyed by India's tech boom, mobile development remains a high-growth career path.</li>
+                                    <li><strong class="text-slate-700">Android Dominance:</strong> Due to market share, Android roles are more numerous, especially outside major metro areas.</li>
+                                    <li><strong class="text-slate-700">Rise of Cross-Platform:</strong> Skills in Flutter and React Native are increasingly in demand as companies seek cost-effective ways to reach both iOS and Android users.</li>
+                                    <li><strong class="text-slate-700">In-Demand Skills:</strong> Proficiency in modern native stacks (Kotlin/Compose, Swift/SwiftUI) and AI/ML integration are key differentiators.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Developer Roadmap Section -->
+                    <div>
+                         <h3 class="text-3xl font-bold text-center text-slate-800 mb-2">Navigating the Job Market: Developer Roadmaps</h3>
+                         <p class="text-center text-slate-600 mb-6">Explore the interactive learning paths for each major mobile development platform.</p>
+                        
+                        <div class="flex justify-center border-b mb-6">
+                            <div class="roadmap-tab active" data-roadmap="android">Native Android</div>
+                            <div class="roadmap-tab" data-roadmap="ios">Native iOS</div>
+                            <div class="roadmap-tab" data-roadmap="cross">Cross-Platform</div>
+                        </div>
+
+                        <div id="android-roadmap-container">
+                            <div class="grid lg:grid-cols-3 gap-6">
+                                 <div class="lg:col-span-1 space-y-2 roadmap-nav"></div>
+                                <div class="lg:col-span-2 grid md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-lg roadmap-details">
+                                    <div class="syllabus-container">
+                                        <h3 class="text-lg font-bold text-slate-800 mb-3 syllabus-title"></h3>
+                                        <ul class="space-y-1 syllabus-list"></ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-md border concept-container">
+                                         <h4 class="font-bold text-slate-700 mb-2 concept-title"></h4>
+                                         <ul class="space-y-2 text-sm text-slate-600 concept-list"></ul>
+                                         <a href="#" target="_blank" class="inline-block mt-4 text-sm text-blue-600 hover:underline doc-link">Read Documentation →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="ios-roadmap-container" class="hidden">
+                            <div class="grid lg:grid-cols-3 gap-6">
+                                 <div class="lg:col-span-1 space-y-2 roadmap-nav"></div>
+                                <div class="lg:col-span-2 grid md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-lg roadmap-details">
+                                    <div class="syllabus-container">
+                                        <h3 class="text-lg font-bold text-slate-800 mb-3 syllabus-title"></h3>
+                                        <ul class="space-y-1 syllabus-list"></ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-md border concept-container">
+                                         <h4 class="font-bold text-slate-700 mb-2 concept-title"></h4>
+                                         <ul class="space-y-2 text-sm text-slate-600 concept-list"></ul>
+                                         <a href="#" target="_blank" class="inline-block mt-4 text-sm text-blue-600 hover:underline doc-link">Read Documentation →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="cross-roadmap-container" class="hidden">
+                           <div class="grid lg:grid-cols-3 gap-6">
+                                 <div class="lg:col-span-1 space-y-2 roadmap-nav"></div>
+                                <div class="lg:col-span-2 grid md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-lg roadmap-details">
+                                    <div class="syllabus-container">
+                                        <h3 class="text-lg font-bold text-slate-800 mb-3 syllabus-title"></h3>
+                                        <ul class="space-y-1 syllabus-list"></ul>
+                                    </div>
+                                    <div class="bg-white p-4 rounded-md border concept-container">
+                                         <h4 class="font-bold text-slate-700 mb-2 concept-title"></h4>
+                                         <ul class="space-y-2 text-sm text-slate-600 concept-list"></ul>
+                                         <a href="#" target="_blank" class="inline-block mt-4 text-sm text-blue-600 hover:underline doc-link">Read Documentation →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>Hardware Sales & Human Capital</span>
+                    <span>Slide 4 of 10</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: App Economy -->
+        <div id="slide-5" class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">The Application Economy: Distribution & Challenges</h2>
+                </div>
+                <div class="slide-body grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">Distribution is Diversifying</h3>
+                        <p class="text-slate-600 mb-6">While Google Play is dominant, a rich ecosystem of alternative app stores offers strategic channels for user acquisition, reducing reliance on a single platform.</p>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-blue-50 border-l-4 border-blue-500">
+                                <h4 class="font-bold text-blue-800">Google Play Store</h4>
+                                <p class="text-sm text-blue-700">Unmatched global reach, comprehensive developer tools.</p>
+                            </div>
+                            <div class="p-4 bg-green-50 border-l-4 border-green-500">
+                                <h4 class="font-bold text-green-800">OEM Stores (Galaxy Store)</h4>
+                                <p class="text-sm text-green-700">Pre-installed on millions of devices, unique promotional opportunities.</p>
+                            </div>
+                            <div class="p-4 bg-amber-50 border-l-4 border-amber-500">
+                                <h4 class="font-bold text-amber-800">Third-Party Stores (Amazon)</h4>
+                                <p class="text-sm text-amber-700">Access to distinct user bases like Fire OS and Windows 11.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div>
+                        <h3 class="text-2xl font-bold text-red-800 mb-4">The Persistent Challenge: Fragmentation</h3>
+                        <p class="text-slate-600 mb-6">The greatest technical hurdle for developers, increasing cost and complexity across multiple dimensions.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-4">🗓️</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-700">OS Version</h4>
+                                    <p class="text-sm text-slate-600">A long tail of older Android versions remains active, forcing backward compatibility.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-4">🖥️</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-700">Device & Screen</h4>
+                                    <p class="text-sm text-slate-600">Thousands of models with different screen sizes, resolutions, and hardware capabilities.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-2xl mr-4">🎨</span>
+                                <div>
+                                    <h4 class="font-bold text-slate-700">OEM Customizations</h4>
+                                    <p class="text-sm text-slate-600">"Skins" can alter standard Android behaviors, requiring device-specific testing.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>Reaching the User</span>
+                    <span>Slide 5 of 10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Modern Dev -->
+        <div id="slide-6" class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">The Modern Developer's Toolkit (2025)</h2>
+                </div>
+                <div class="slide-body grid md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-slate-50 rounded-lg">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Kotlin First</h3>
+                        <p class="text-slate-600 text-sm mb-4">The official, preferred language. It's concise, safe (prevents null crashes), and boosts productivity with modern features like Coroutines.</p>
+                        <span class="inline-block bg-green-200 text-green-800 text-xs font-bold px-3 py-1 rounded-full">Industry Standard</span>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-lg">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">Jetpack Compose</h3>
+                        <p class="text-slate-600 text-sm mb-4">A revolutionary declarative UI toolkit. Build UIs with less code, directly in Kotlin. No more XML layouts.</p>
+                        <span class="inline-block bg-blue-200 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Accelerated UI Dev</span>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-lg">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">AI & Machine Learning</h3>
+                        <p class="text-slate-600 text-sm mb-4">Integrate intelligence with tools like ML Kit (on-device) and Firebase AI (cloud), powered by Gemini models.</p>
+                        <span class="inline-block bg-purple-200 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">Smarter Apps</span>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>Tools for Today and Tomorrow</span>
+                    <span>Slide 6 of 10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Development Approaches -->
+        <div id="slide-7" class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">Development Approaches: Native vs. Cross-Platform</h2>
+                </div>
+                <div class="slide-body grid md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-slate-50 rounded-xl">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">🚀 Native Development</h3>
+                        <p class="text-slate-600 mb-4">Building separate apps for each platform (Android & iOS) using their official languages and tools.</p>
+                        <h4 class="font-semibold text-slate-700 mb-2">Core Technologies:</h4>
+                        <p class="text-sm text-slate-600 mb-4">Kotlin/Compose for Android, Swift/SwiftUI for iOS.</p>
+                        <h4 class="font-semibold text-green-700 mb-2">Pros:</h4>
+                        <ul class="list-disc list-inside text-sm text-green-600 space-y-1 mb-4">
+                            <li>Best possible performance and responsiveness.</li>
+                            <li>Full access to all native device features and APIs.</li>
+                            <li>Seamlessly follows platform-specific UI/UX conventions.</li>
+                        </ul>
+                        <h4 class="font-semibold text-red-700 mb-2">Cons:</h4>
+                        <ul class="list-disc list-inside text-sm text-red-600 space-y-1">
+                            <li>Higher cost and longer development time (two codebases).</li>
+                            <li>Requires specialized teams for each platform.</li>
+                        </ul>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-xl">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">🔄 Cross-Platform Development</h3>
+                        <p class="text-slate-600 mb-4">Writing code once and deploying it on both Android and iOS from a single codebase.</p>
+                        <h4 class="font-semibold text-slate-700 mb-2">Core Technologies:</h4>
+                        <p class="text-sm text-slate-600 mb-4">Flutter (Dart), React Native (JavaScript).</p>
+                        <h4 class="font-semibold text-green-700 mb-2">Pros:</h4>
+                        <ul class="list-disc list-inside text-sm text-green-600 space-y-1 mb-4">
+                            <li>Faster time-to-market and lower development costs.</li>
+                            <li>Code reuse across platforms simplifies maintenance.</li>
+                            <li>Requires a single development team.</li>
+                        </ul>
+                        <h4 class="font-semibold text-red-700 mb-2">Cons:</h4>
+                        <ul class="list-disc list-inside text-sm text-red-600 space-y-1">
+                            <li>May have performance limitations for complex apps.</li>
+                            <li>Access to new native features can be delayed.</li>
+                            <li>Can be challenging to achieve a truly native look and feel.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>Choosing the Right Tool for the Job</span>
+                    <span>Slide 7 of 10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: The Future -->
+        <div id="slide-8" class="slide">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">The Future Trajectory of Android</h2>
+                </div>
+                <div class="slide-body grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div class="future-item active" data-id="ai">
+                            <h3 class="font-bold text-slate-800">🤖 Deeper AI Integration</h3>
+                        </div>
+                        <div class="future-item" data-id="foldables">
+                            <h3 class="font-bold text-slate-800">📖 Maturation of Foldables</h3>
+                        </div>
+                        <div class="future-item" data-id="ambient">
+                            <h3 class="font-bold text-slate-800">🌐 Ambient Computing</h3>
+                        </div>
+                        <div class="future-item" data-id="competition">
+                            <h3 class="font-bold text-slate-800">⚔️ Intensifying Competition</h3>
+                        </div>
+                    </div>
+                    <div id="future-details" class="bg-slate-50 p-6 rounded-lg">
+                        <h3 id="future-title" class="text-xl font-bold text-slate-800 mb-3"></h3>
+                        <p id="future-brief" class="text-slate-600 mb-4"></p>
+                        <h4 class="font-semibold text-slate-700 mb-2">Roadmap to Mastery:</h4>
+                        <ul id="future-roadmap" class="space-y-2 text-sm text-slate-600"></ul>
+                        <a id="future-doc-link" href="#" target="_blank" class="inline-block mt-4 text-sm text-blue-600 hover:underline font-semibold">Read Official Documentation →</a>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>What's Next?</span>
+                    <span>Slide 8 of 10</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Strategic Outlook -->
+        <div id="slide-9" class="slide">
+             <div class="slide-content">
+                <div class="slide-header">
+                    <h2 class="slide-title">Strategic Outlook & Recommendations</h2>
+                </div>
+                <div class="slide-body grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">For App-Centric Businesses</h3>
+                         <ul class="space-y-3 text-slate-600">
+                            <li><strong class="text-slate-700">Embrace the Modern Stack:</strong> Prioritize Kotlin & Jetpack Compose for new development to boost productivity and quality.</li>
+                            <li><strong class="text-slate-700">Diversify Distribution:</strong> Leverage OEM app stores (e.g., Samsung) to reduce reliance on Google Play and reach new users.</li>
+                            <li><strong class="text-slate-700">Design Adaptively:</strong> Treat large screens and foldables as first-class citizens to capture the premium market.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">For Hardware OEMs</h3>
+                         <ul class="space-y-3 text-slate-600">
+                            <li><strong class="text-slate-700">Differentiate with Services:</strong> Compete with unique software services and APIs, not just UI skins.</li>
+                            <li><strong class="text-slate-700">Strengthen Your Platform:</strong> Make your app store a "must-have" channel for developers with exclusive content and superior support.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slide-footer">
+                    <span>Actionable Insights</span>
+                    <span>Slide 9 of 10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div id="slide-10" class="slide">
+            <div class="slide-content flex flex-col justify-center items-center text-center">
+                <div class="slide-body">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-6">Key Takeaways</h2>
+                    <ul class="space-y-4 text-left max-w-2xl mx-auto text-lg text-slate-600">
+                        <li class="flex items-start"><span class="text-blue-500 mr-3 mt-1">▶</span><span>The **AOSP/GMS duality** is the core strategic framework of the entire industry.</span></li>
+                        <li class="flex items-start"><span class="text-blue-500 mr-3 mt-1">▶</span><span>Major **OEMs** are evolving into competing platforms, diversifying app distribution.</span></li>
+                        <li class="flex items-start"><span class="text-blue-500 mr-3 mt-1">▶</span><span>The **modern development stack** (Kotlin, Compose, AI) is the new standard for quality and productivity.</span></li>
+                        <li class="flex items-start"><span class="text-blue-500 mr-3 mt-1">▶</span><span>For freshers, a **strong portfolio of practical projects** is the most critical asset for getting hired.</span></li>
+                    </ul>
+                     <h3 class="text-2xl font-bold text-slate-800 mt-12">Thank You</h3>
+                </div>
+                <div class="slide-footer w-full">
+                    <span>Conclusion</span>
+                    <span>Slide 10 of 10</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" class="control-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span id="slideCounter" class="text-slate-700 font-medium self-center">1 / 10</span>
+        <button id="nextBtn" class="control-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slideContainer = document.getElementById('slideContainer');
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slideCounter');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function updateControls() {
+                slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === totalSlides - 1;
+            }
+
+            function goToSlide(slideIndex) {
+                slides[slideIndex].scrollIntoView({ behavior: 'smooth' });
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    goToSlide(currentSlide);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    goToSlide(currentSlide);
+                }
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const slideIndex = Array.from(slides).indexOf(entry.target);
+                        currentSlide = slideIndex;
+                        updateControls();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            slides.forEach(slide => observer.observe(slide));
+            
+            updateControls();
+
+            // Market Share Chart
+            const marketShareCtx = document.getElementById('marketShareChart');
+            if (marketShareCtx) {
+                new Chart(marketShareCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Samsung', 'Apple', 'Xiaomi', 'Transsion', 'OPPO', 'Others'],
+                        datasets: [{
+                            label: 'Market Share (%)',
+                            data: [18.0, 17.0, 13.6, 8.6, 8.5, 34.3],
+                            backgroundColor: [
+                                'rgba(59, 130, 246, 0.7)',
+                                'rgba(107, 114, 128, 0.7)',
+                                'rgba(251, 146, 60, 0.7)',
+                                'rgba(239, 68, 68, 0.7)',
+                                'rgba(16, 185, 129, 0.7)',
+                                'rgba(168, 85, 247, 0.7)'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.raw.toFixed(1)}%`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                grid: { display: false },
+                                ticks: {
+                                    callback: (value) => `${value}%`
+                                }
+                            },
+                            y: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Job Market Chart
+            const jobMarketCtx = document.getElementById('jobMarketChart');
+            if (jobMarketCtx) {
+                new Chart(jobMarketCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Native Android', 'Native iOS', 'Cross-Platform (Flutter, etc.)'],
+                        datasets: [{
+                            label: 'Developer Demand in India',
+                            data: [55, 25, 20],
+                            backgroundColor: [
+                                'rgba(16, 185, 129, 0.8)',
+                                'rgba(107, 114, 128, 0.8)',
+                                'rgba(59, 130, 246, 0.8)'
+                            ],
+                            borderColor: [
+                                'rgba(16, 185, 129, 1)',
+                                'rgba(107, 114, 128, 1)',
+                                'rgba(59, 130, 246, 1)'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Developer Demand by Platform (India, est.)'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Roadmap Interaction (Slide 4)
+            const roadmapTabs = document.querySelectorAll('.roadmap-tab');
+            const androidRoadmapContainer = document.getElementById('android-roadmap-container');
+            const iosRoadmapContainer = document.getElementById('ios-roadmap-container');
+            const crossRoadmapContainer = document.getElementById('cross-roadmap-container');
+
+            const allRoadmapData = {
+                android: {
+                    '1': {
+                        title: 'The Fundamentals',
+                        syllabus: [
+                            { topic: 'Pick a Language', concepts: ['Kotlin (Recommended)', 'Java (Legacy)'], docUrl: 'https://kotlinlang.org/docs/home.html' },
+                            { topic: 'Basics', concepts: ['Development IDE (Android Studio)', 'Basics of OOP', 'Data Structures & Algorithms', 'Gradle'], docUrl: 'https://developer.android.com/studio/intro' },
+                            { topic: 'Version Control', concepts: ['Git', 'GitHub / GitLab'], docUrl: 'https://docs.github.com/en/get-started' }
+                        ]
+                    },
+                    '2': {
+                        title: 'App Components',
+                        syllabus: [
+                            { topic: 'Activity', concepts: ['Activity Lifecycle', 'State Changes', 'Tasks and Backstack'], docUrl: 'https://developer.android.com/guide/components/activities/activity-lifecycle' },
+                            { topic: 'Services', concepts: ['Running in the background', 'Types of services'], docUrl: 'https://developer.android.com/guide/components/services' },
+                            { topic: 'Broadcast Receiver', concepts: ['Responding to system-wide events'], docUrl: 'https://developer.android.com/guide/components/broadcasts' },
+                            { topic: 'Content Provider', concepts: ['Sharing data between apps'], docUrl: 'https://developer.android.com/guide/topics/providers/content-providers' }
+                        ]
+                    },
+                    '3': {
+                        title: 'Interface & Navigation',
+                        syllabus: [
+                            { topic: 'Layouts & Elements', concepts: ['ConstraintLayout, LinearLayout', 'TextView, EditText, Button', 'RecyclerView for lists'], docUrl: 'https://developer.android.com/guide/topics/ui/declaring-layout' },
+                            { topic: 'Jetpack Compose', concepts: ['Declarative UI', 'Composable functions', 'State Management'], docUrl: 'https://developer.android.com/jetpack/compose' },
+                            { topic: 'Navigation Components', concepts: ['Navigation Graph', 'Safe Args for passing data'], docUrl: 'https://developer.android.com/guide/navigation' }
+                        ]
+                    },
+                    '4': {
+                        title: 'Architecture & Design Patterns',
+                        syllabus: [
+                            { topic: 'Architectural Patterns', concepts: ['MVVM (Recommended)', 'MVI, MVP'], docUrl: 'https://developer.android.com/topic/architecture' },
+                            { topic: 'Design Patterns', concepts: ['Repository Pattern', 'Dependency Injection (Hilt, Koin)', 'Observer Pattern (LiveData, Flow)'], docUrl: 'https://developer.android.com/topic/libraries/architecture/domain-layer' },
+                            { topic: 'Storage', concepts: ['Room Database', 'DataStore', 'Shared Preferences'], docUrl: 'https://developer.android.com/training/data-storage' }
+                        ]
+                    },
+                     '5': {
+                        title: 'Advanced Topics',
+                        syllabus: [
+                            { topic: 'Asynchronism', concepts: ['Coroutines', 'RxJava/RxKotlin', 'WorkManager'], docUrl: 'https://developer.android.com/kotlin/coroutines' },
+                            { topic: 'Common Services', concepts: ['Firebase (Auth, Firestore)', 'Google Maps', 'Google AdMob'], docUrl: 'https://firebase.google.com/docs/android/setup' },
+                            { topic: 'Testing & Debugging', concepts: ['JUnit, Espresso', 'Linting (Ktlint)', 'Debugging tools (Timber, Leak Canary)'], docUrl: 'https://developer.android.com/training/testing' }
+                        ]
+                    }
+                },
+                ios: {
+                    '1': {
+                        title: 'The Fundamentals',
+                        syllabus: [
+                            { topic: 'Pick a Language', concepts: ['Swift (Recommended)', 'Objective-C (Legacy)'], docUrl: 'https://developer.apple.com/swift/' },
+                            { topic: 'Basics', concepts: ['Xcode IDE', 'Basics of OOP', 'Data Structures & Algorithms', 'Swift Package Manager'], docUrl: 'https://developer.apple.com/xcode/' },
+                            { topic: 'Version Control', concepts: ['Git', 'GitHub / GitLab'], docUrl: 'https://docs.github.com/en/get-started' }
+                        ]
+                    },
+                    '2': {
+                        title: 'UI & Navigation',
+                        syllabus: [
+                            { topic: 'SwiftUI', concepts: ['Declarative Syntax', 'Views and Modifiers', 'State Management (@State, @Binding)', 'Layouts (VStack, HStack, ZStack)'], docUrl: 'https://developer.apple.com/xcode/swiftui/' },
+                            { topic: 'UIKit (Legacy)', concepts: ['Storyboards & XIBs', 'View Controllers', 'Auto Layout'], docUrl: 'https://developer.apple.com/documentation/uikit' },
+                            { topic: 'Navigation', concepts: ['NavigationStack', 'Sheets and FullScreenCovers', 'TabViews'], docUrl: 'https://developer.apple.com/documentation/swiftui/navigation' }
+                        ]
+                    },
+                    '3': {
+                        title: 'Architecture & Data',
+                        syllabus: [
+                            { topic: 'Architectural Patterns', concepts: ['MVVM (Recommended)', 'MVC, VIPER'], docUrl: 'https://developer.apple.com/tutorials/swiftui/handling-user-input' },
+                            { topic: 'Networking', concepts: ['URLSession', 'Async/Await', 'Decoding JSON (Codable)'], docUrl: 'https://developer.apple.com/documentation/foundation/urlsession' },
+                            { topic: 'Local Data Persistence', concepts: ['SwiftData / Core Data', 'UserDefaults', 'FileManager'], docUrl: 'https://developer.apple.com/documentation/swiftdata' }
+                        ]
+                    },
+                    '4': {
+                        title: 'Advanced Topics',
+                        syllabus: [
+                            { topic: 'Concurrency', concepts: ['Grand Central Dispatch (GCD)', 'Async/Await', 'Actors'], docUrl: 'https://developer.apple.com/documentation/swift/concurrency' },
+                            { topic: 'Common Services', concepts: ['Firebase SDKs', 'Push Notifications (APNs)', 'MapKit'], docUrl: 'https://firebase.google.com/docs/ios/setup' },
+                            { topic: 'Testing & Publishing', concepts: ['XCTest for Unit/UI Tests', 'TestFlight for Beta Testing', 'App Store Connect Submission'], docUrl: 'https://developer.apple.com/documentation/xctest' }
+                        ]
+                    }
+                },
+                cross: {
+                    '1': {
+                        title: 'Flutter Fundamentals',
+                        syllabus: [
+                            { topic: 'Pick a Language', concepts: ['Dart'], docUrl: 'https://dart.dev/overview' },
+                            { topic: 'Basics', concepts: ['Flutter SDK & Setup', 'Widgets (Stateless vs Stateful)', 'Basic Layouts (Row, Column, Container)'], docUrl: 'https://docs.flutter.dev/get-started/install' },
+                            { topic: 'Version Control', concepts: ['Git', 'GitHub / GitLab'], docUrl: 'https://docs.github.com/en/get-started' }
+                        ]
+                    },
+                    '2': {
+                        title: 'UI & Navigation',
+                        syllabus: [
+                            { topic: 'Layout & Widgets', concepts: ['Material & Cupertino Widgets', 'ListView, GridView', 'Handling User Input (Buttons, Forms)'], docUrl: 'https://docs.flutter.dev/ui' },
+                            { topic: 'Navigation', concepts: ['Navigator 2.0 (GoRouter)', 'Passing arguments to routes'], docUrl: 'https://docs.flutter.dev/ui/navigation' },
+                            { topic: 'Assets & Images', concepts: ['Adding assets (images, fonts)', 'Displaying images from network'], docUrl: 'https://docs.flutter.dev/ui/assets-and-images' }
+                        ]
+                    },
+                    '3': {
+                        title: 'State Management & Data',
+                        syllabus: [
+                            { topic: 'State Management', concepts: ['Provider (Recommended)', 'Riverpod, BLoC', 'setState for local state'], docUrl: 'https://docs.flutter.dev/data-and-backend/state-mgmt/options' },
+                            { topic: 'Networking', concepts: ['http package', 'Dio for advanced cases', 'JSON Serialization (json_serializable)'], docUrl: 'https://docs.flutter.dev/data-and-backend/networking' },
+                            { topic: 'Local Storage', concepts: ['shared_preferences', 'Secure Storage', 'Hive / Isar Database'], docUrl: 'https://docs.flutter.dev/data-and-backend/storage' }
+                        ]
+                    },
+                    '4': {
+                        title: 'Advanced Topics',
+                        syllabus: [
+                            { topic: 'Firebase Integration', concepts: ['Authentication', 'Cloud Firestore', 'Push Notifications (FCM)'], docUrl: 'https://firebase.flutter.dev/docs/overview/' },
+                            { topic: 'Platform Integration', concepts: ['Platform Channels', 'Using device hardware (camera, location)'], docUrl: 'https://docs.flutter.dev/platform-integration/platform-channels' },
+                            { topic: 'Testing & Publishing', concepts: ['Unit, Widget, Integration Tests', 'Building and signing for Android/iOS', 'Publishing to Play Store & App Store'], docUrl: 'https://docs.flutter.dev/testing' }
+                        ]
+                    }
+                }
+            };
+            
+            function initializeRoadmap(roadmapKey) {
+                const container = document.getElementById(`${roadmapKey}-roadmap-container`);
+                const roadmapNav = container.querySelector('.roadmap-nav');
+                const syllabusTitleEl = container.querySelector('.syllabus-title');
+                const syllabusListEl = container.querySelector('.syllabus-list');
+                const conceptTitleEl = container.querySelector('.concept-title');
+                const conceptListEl = container.querySelector('.concept-list');
+                const docLinkEl = container.querySelector('.doc-link');
+                const roadmapData = allRoadmapData[roadmapKey];
+
+                roadmapNav.innerHTML = '';
+                Object.keys(roadmapData).forEach(stepKey => {
+                    const stepDiv = document.createElement('div');
+                    stepDiv.className = 'roadmap-step';
+                    stepDiv.dataset.step = stepKey;
+                    stepDiv.innerHTML = `<h4 class="font-semibold text-slate-800">${roadmapData[stepKey].title}</h4>`;
+                    roadmapNav.appendChild(stepDiv);
+                });
+                
+                const steps = roadmapNav.querySelectorAll('.roadmap-step');
+                steps[0].classList.add('active');
+
+                function updateSyllabus(step) {
+                    const data = roadmapData[step];
+                    syllabusTitleEl.textContent = data.title;
+                    syllabusListEl.innerHTML = '';
+                    
+                    data.syllabus.forEach((item, index) => {
+                        const li = document.createElement('li');
+                        li.textContent = item.topic;
+                        li.className = 'syllabus-item';
+                        li.dataset.step = step;
+                        li.dataset.syllabusIndex = index;
+                        if (index === 0) li.classList.add('active');
+                        syllabusListEl.appendChild(li);
+                    });
+                    updateConceptDetails(step, 0);
+                }
+
+                function updateConceptDetails(step, syllabusIndex) {
+                    const syllabusItem = roadmapData[step].syllabus[syllabusIndex];
+                    conceptTitleEl.textContent = syllabusItem.topic;
+                    conceptListEl.innerHTML = '';
+                    syllabusItem.concepts.forEach(concept => {
+                        const li = document.createElement('li');
+                        li.textContent = `• ${concept}`;
+                        conceptListEl.appendChild(li);
+                    });
+                    docLinkEl.href = syllabusItem.docUrl;
+
+                    syllabusListEl.querySelectorAll('.syllabus-item').forEach(item => {
+                        item.classList.remove('active');
+                        if(item.dataset.step === step && item.dataset.syllabusIndex == syllabusIndex) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+
+                steps.forEach(step => {
+                    step.addEventListener('click', () => {
+                        steps.forEach(s => s.classList.remove('active'));
+                        step.classList.add('active');
+                        updateSyllabus(step.dataset.step);
+                    });
+                });
+
+                syllabusListEl.addEventListener('click', (e) => {
+                    if (e.target && e.target.matches('li.syllabus-item')) {
+                        const step = e.target.dataset.step;
+                        const syllabusIndex = e.target.dataset.syllabusIndex;
+                        updateConceptDetails(step, syllabusIndex);
+                    }
+                });
+
+                updateSyllabus('1');
+            }
+
+            roadmapTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    roadmapTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    androidRoadmapContainer.classList.add('hidden');
+                    iosRoadmapContainer.classList.add('hidden');
+                    crossRoadmapContainer.classList.add('hidden');
+
+                    document.getElementById(`${tab.dataset.roadmap}-roadmap-container`).classList.remove('hidden');
+                });
+            });
+
+            initializeRoadmap('android');
+            initializeRoadmap('ios');
+            initializeRoadmap('cross');
+
+
+            // Future Trajectory Interaction (Slide 7)
+            const futureItems = document.querySelectorAll('.future-item');
+            const futureTitle = document.getElementById('future-title');
+            const futureBrief = document.getElementById('future-brief');
+            const futureRoadmap = document.getElementById('future-roadmap');
+            const futureDocLink = document.getElementById('future-doc-link');
+
+            const futureData = {
+                'ai': {
+                    title: '🤖 Deeper AI Integration',
+                    brief: 'AI is moving from a feature to a core OS component. On-device models like Gemini Nano and AI-assisted coding in Android Studio are becoming standard, enabling smarter, more predictive, and context-aware applications.',
+                    roadmap: [
+                        '1. Learn the difference between on-device vs. cloud AI.',
+                        '2. Implement pre-built models with ML Kit for common tasks.',
+                        '3. Use GenAI APIs (Gemini Nano) for on-device summarization.',
+                        '4. Leverage Firebase AI (Gemini Pro) for complex cloud tasks.'
+                    ],
+                    docUrl: 'https://developer.android.com/ai'
+                },
+                'foldables': {
+                    title: '📖 Maturation of Foldables',
+                    brief: 'The focus is shifting from simple responsive design to truly adaptive UI. Apps are now expected to intelligently use larger screens and adapt to unique device postures like tabletop or book mode, making multitasking seamless.',
+                    roadmap: [
+                        '1. Understand principles of app continuity and multi-window support.',
+                        '2. Use Jetpack WindowManager to detect fold states and postures.',
+                        '3. Design two-pane layouts for large screens in mind from the start.',
+                        '4. Test rigorously on foldable emulators for all screen states.'
+                    ],
+                    docUrl: 'https://developer.android.com/guide/topics/large-screens/learn-about-foldables'
+                },
+                'ambient': {
+                    title: '🌐 Ambient Computing',
+                    brief: "Android is expanding beyond phones into a connected ecosystem of devices. This includes cars (Android Auto), TVs (Google TV), and wearables (Wear OS), creating opportunities for unified, multi-device experiences.",
+                    roadmap: [
+                        '1. Choose a target platform to explore (e.g., Wear OS).',
+                        '2. Learn platform-specific UI toolkits (e.g., Compose for Wear OS).',
+                        '3. Design for glanceable information and minimal interaction.',
+                        '4. Explore methods for syncing data and state across devices.'
+                    ],
+                    docUrl: 'https://developer.android.com/design/for-all/ambient-computing'
+                },
+                'competition': {
+                    title: '⚔️ Intensifying Competition',
+                    brief: 'Major OEMs are no longer just hardware makers; they are building their own ecosystems with unique app stores and services. This creates new distribution channels and challenges Google\'s dominance.',
+                    roadmap: [
+                        '1. Analyze which OEMs are dominant in your target markets.',
+                        '2. Evaluate OEM app stores for promotional opportunities.',
+                        '3. Leverage OEM-specific APIs where it adds value to your app.',
+                        '4. Diversify distribution by publishing on multiple relevant stores.'
+                    ],
+                    docUrl: 'https://developer.android.com/distribute'
+                }
+            };
+
+            function updateFutureDetails(id) {
+                const data = futureData[id];
+                futureTitle.textContent = data.title;
+                futureBrief.textContent = data.brief;
+                futureRoadmap.innerHTML = '';
+                data.roadmap.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = `• ${item}`;
+                    futureRoadmap.appendChild(li);
+                });
+                futureDocLink.href = data.docUrl;
+
+                futureItems.forEach(item => {
+                    item.classList.remove('active');
+                    if(item.dataset.id === id) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            futureItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    updateFutureDetails(item.dataset.id);
+                });
+            });
+
+            // Initialize future details if the element exists
+            if(futureItems.length > 0) {
+                updateFutureDetails('ai');
+            }
+
+        });
+    </script>
+</body>
+</html>
